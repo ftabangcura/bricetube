@@ -13,8 +13,8 @@ android {
         applicationId = "org.bricetube.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 5
-        versionName = "1.2.0"
+        versionCode = 6
+        versionName = "1.2.1"
         // No server address is built in; it is entered in the app on first start.
         buildConfigField("String", "DEFAULT_SERVER", "\"\"")
     }

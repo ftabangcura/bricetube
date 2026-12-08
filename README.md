@@ -39,7 +39,7 @@ Steps:
 2. Settings > Device Preferences > Developer options: turn on **USB debugging** (the network debugging switch on some versions).
 3. Note the box's IP address (Settings > Network).
 4. Get the APK from the [Releases page](https://github.com/ftabangcura/bricetube/releases). The file is named
-   `VODPlayer-<version>.apk`, for example `VODPlayer-1.2.0.apk`. From a terminal:
+   `VODPlayer-<version>.apk`, for example `VODPlayer-1.2.1.apk`. From a terminal:
 
    ```bash
    gh release download --repo ftabangcura/bricetube --pattern 'VODPlayer-*.apk'
@@ -118,10 +118,12 @@ The app can take its server address, user name and password from the command tha
 be typed with the remote. Run this from the computer you installed from:
 
 ```bash
-adb shell "am start -n org.bricetube.app/org.bricetube.app.MainActivity --es server 'http://192.168.1.20:8080' --es user 'admin' --es password 'YOUR-PASSWORD'"
+adb shell "am start -S -n org.bricetube.app/org.bricetube.app.MainActivity --es server 'http://192.168.1.20:8080' --es user 'admin' --es password 'YOUR-PASSWORD'"
 ```
 
 The app opens, signs in and shows the players. The settings are saved on the box, so this is a one-time step.
+`-S` restarts the app if it is already open. Version 1.2.0 ignored the command while the app was open, so use `-S`
+there; from 1.2.1 on the app also takes the new settings while it is open.
 
 - `server` may be written without `http://`; it is then taken as `http://`. A user name and password are optional
   (leave them out for a server without login). Any of the three can be given alone to change just that setting,

@@ -84,17 +84,32 @@ class MainActivity : Activity() {
 
     // Settings passed as intent extras (adb shell am start ... --es server ...). The values are never logged,
     // and the extras are removed afterwards so they do not linger in the task's intent.
-    private fun applyLaunchConfig() {
-        val extras = intent ?: return
+    private fun applyLaunchConfig(): Boolean {
+        val extras = intent ?: return false
         val merged = LaunchConfig.merge(
             LaunchConfig.Settings(Store.server, Store.user, Store.password),
             extras.getStringExtra("server"), extras.getStringExtra("user"), extras.getStringExtra("password"),
-        ) ?: return
+        ) ?: return false
         Store.server = merged.server
         Store.user = merged.user
         Store.password = merged.password
         listOf("server", "user", "password").forEach { extras.removeExtra(it) }
         android.util.Log.i("VOD", "Settings applied from launch extras")
+        return true
+    }
+
+    // The app is already open when the adb command arrives: use the new settings and reconnect.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (!applyLaunchConfig()) return
+        server.setText(Store.server)
+        user.setText(Store.user)
+        password.setText(Store.password)
+        if (Store.server.isEmpty()) {
+            status.text = "Enter the address of your server to get started."
+            showSettings(true)
+        } else load()
     }
 
     // Keeps the splash picture up for a moment while the list loads behind it.
