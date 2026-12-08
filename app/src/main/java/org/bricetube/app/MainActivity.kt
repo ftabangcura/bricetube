@@ -25,6 +25,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme) // leave the splash window behind
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) applyLaunchConfig()
         val root = page()
 
         root.addView(label(getString(R.string.app_name), 28f))
@@ -79,6 +80,21 @@ class MainActivity : Activity() {
             status.text = "Enter the address of your server to get started."
             showSettings(true)
         } else load()
+    }
+
+    // Settings passed as intent extras (adb shell am start ... --es server ...). The values are never logged,
+    // and the extras are removed afterwards so they do not linger in the task's intent.
+    private fun applyLaunchConfig() {
+        val extras = intent ?: return
+        val merged = LaunchConfig.merge(
+            LaunchConfig.Settings(Store.server, Store.user, Store.password),
+            extras.getStringExtra("server"), extras.getStringExtra("user"), extras.getStringExtra("password"),
+        ) ?: return
+        Store.server = merged.server
+        Store.user = merged.user
+        Store.password = merged.password
+        listOf("server", "user", "password").forEach { extras.removeExtra(it) }
+        android.util.Log.i("VOD", "Settings applied from launch extras")
     }
 
     // Keeps the splash picture up for a moment while the list loads behind it.

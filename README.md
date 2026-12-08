@@ -18,6 +18,7 @@ Swarm (see its `SETUP.md`).
 2. **Install this app on the TV** ([Install](#install) below).
 3. **Open the app** and enter the server address, the user name (`admin` unless you changed it) and the
    password (the contents of the server's `secrets/videoplayer_password.txt`).
+   To skip the typing on the TV, [set it up from adb](#set-it-up-from-adb-no-typing-on-the-tv) instead.
 4. **Upload your m3u playlist** on the server's web page (**Update playlist**). It then shows up in the app.
 
 ## Install
@@ -38,7 +39,7 @@ Steps:
 2. Settings > Device Preferences > Developer options: turn on **USB debugging** (the network debugging switch on some versions).
 3. Note the box's IP address (Settings > Network).
 4. Get the APK from the [Releases page](https://github.com/ftabangcura/bricetube/releases). The file is named
-   `VODPlayer-<version>.apk`, for example `VODPlayer-1.1.2.apk`. From a terminal:
+   `VODPlayer-<version>.apk`, for example `VODPlayer-1.2.0.apk`. From a terminal:
 
    ```bash
    gh release download --repo ftabangcura/bricetube --pattern 'VODPlayer-*.apk'
@@ -110,6 +111,28 @@ matter with a different remote, such as a universal remote or your TV's remote o
 
 The Prime Video button was tested as a shortcut for the panel, but the system starts Prime Video itself
 (confirmed in logcat), so the app never sees the key. Up and Down are the way to open the panel on this remote.
+
+## Set it up from adb (no typing on the TV)
+
+The app can take its server address, user name and password from the command that starts it, so nothing has to
+be typed with the remote. Run this from the computer you installed from:
+
+```bash
+adb shell "am start -n org.bricetube.app/org.bricetube.app.MainActivity --es server 'http://192.168.1.20:8080' --es user 'admin' --es password 'YOUR-PASSWORD'"
+```
+
+The app opens, signs in and shows the players. The settings are saved on the box, so this is a one-time step.
+
+- `server` may be written without `http://`; it is then taken as `http://`. A user name and password are optional
+  (leave them out for a server without login). Any of the three can be given alone to change just that setting,
+  except that giving a different server without a password clears the saved user name and password, so saved
+  credentials are never sent to another server.
+- The password is visible on the command line: in your shell history, and briefly in the TV's process list. Use
+  this on a network you trust, clear the history afterwards if it matters, or type the password on the TV instead.
+- The command is written for bash or zsh. A password containing a single quote (`'`), or another shell, needs
+  different quoting.
+- Anything that can send an intent to the app on the box can do the same, so keep the TV off networks and apps you
+  do not trust. Sending the command again with new values simply replaces the settings.
 
 ## Building
 

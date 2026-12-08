@@ -13,8 +13,8 @@ android {
         applicationId = "org.bricetube.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.1.2"
+        versionCode = 5
+        versionName = "1.2.0"
         // No server address is built in; it is entered in the app on first start.
         buildConfigField("String", "DEFAULT_SERVER", "\"\"")
     }
@@ -53,4 +53,5 @@ dependencies {
     implementation("androidx.media3:media3-ui:$media3")
     implementation("androidx.media3:media3-datasource-okhttp:$media3")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    testImplementation("junit:junit:4.13.2")
 }
