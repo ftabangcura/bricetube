@@ -6,19 +6,41 @@ the remote, and plays what ExoPlayer plays (H.264, HEVC and MKV on boxes whose h
 them), including live channels.
 
 The app is only a client. It needs a server that offers the API described under
-[Server API](#server-api); no server address is built in.
+[Server API](#server-api); no server address is built in. A ready-made server is the
+[videoplayer](https://github.com/ftabangcura/videoplayer) project, which runs with Docker Compose or Docker
+Swarm (see its `SETUP.md`).
+
+## Getting started
+
+1. **Set up the server** (see the link above). It must be reachable from the TV: with the Docker Compose setup,
+   set `BIND_ADDRESS=0.0.0.0` in its `.env` (section 3 of its `SETUP.md`). Note the server computer's address on
+   your network, for example `http://192.168.1.20:8080`.
+2. **Install this app on the TV** ([Install](#install) below).
+3. **Open the app** and enter the server address, the user name (`admin` unless you changed it) and the
+   password (the contents of the server's `secrets/videoplayer_password.txt`).
+4. **Upload your m3u playlist** on the server's web page (**Update playlist**). It then shows up in the app.
 
 ## Install
 
 1. On the Android TV box: Settings > Device Preferences > About, press OK on **Build** seven times to enable developer mode.
 2. Settings > Device Preferences > Developer options: turn on **USB debugging** (the network debugging switch on some versions).
 3. Note the box's IP address (Settings > Network).
-4. From a computer on the same network:
+4. Get the APK from the [Releases page](https://github.com/ftabangcura/bricetube/releases). The file is named
+   `VODPlayer-<version>.apk`, for example `VODPlayer-1.1.2.apk`. From a terminal:
+
+   ```bash
+   gh release download --repo ftabangcura/bricetube --pattern 'VODPlayer-*.apk'
+   ```
+
+5. From a computer on the same network:
 
 ```bash
-adb connect <box-ip>:5555        # accept the prompt on the TV
-adb install -r app-release.apk   # -r keeps settings when upgrading
+adb connect <box-ip>:5555                  # accept the prompt on the TV
+adb install -r VODPlayer-<version>.apk     # -r keeps settings when upgrading
 ```
+
+If you built the app yourself (see [Building](#building)), the file is
+`app/build/outputs/apk/release/app-release.apk`.
 
 Alternative without adb: copy the APK to a USB stick, or host it on your LAN, and open it
 with a file manager app on the box (allow "Install unknown apps" for that app).
