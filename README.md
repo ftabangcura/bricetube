@@ -22,6 +22,18 @@ Swarm (see its `SETUP.md`).
 
 ## Install
 
+What you need first:
+
+- **`adb`** (Android platform-tools) on the computer you install from. Windows and macOS: download the
+  platform-tools from [developer.android.com/tools/releases/platform-tools](https://developer.android.com/tools/releases/platform-tools).
+  macOS with Homebrew: `brew install --cask android-platform-tools`. Debian and Ubuntu: `sudo apt install adb`.
+  Check it with `adb version`.
+- The TV and that computer on the **same network**.
+- Someone at the TV with the remote: it shows an "Allow USB debugging?" prompt you must accept, and you type the
+  server details into the app with the remote.
+
+Steps:
+
 1. On the Android TV box: Settings > Device Preferences > About, press OK on **Build** seven times to enable developer mode.
 2. Settings > Device Preferences > Developer options: turn on **USB debugging** (the network debugging switch on some versions).
 3. Note the box's IP address (Settings > Network).
@@ -49,7 +61,9 @@ Then open **VOD Player** from the apps row.
 
 ## First start
 
-The settings panel opens when the app cannot sign in. Enter the server address
+The first time you open the app there is no server address yet, so the settings panel opens by itself. Everything
+is typed on the TV with the remote (OK on a field opens the on-screen keyboard); a USB keyboard plugged into the
+box also works if the keyboard is easier for you. The panel opens whenever the app cannot sign in. Enter the server address
 (for example `https://vod.example.com`), the username and the password, and choose **Save and sign in**.
 The details are stored in the app's private storage on the box. **Settings** at the bottom of the
 player list changes them later.
